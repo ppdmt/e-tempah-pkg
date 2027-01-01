@@ -31,6 +31,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(s
 .btn.biasa{background:#eef3ff;color:var(--navy)}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #sistem{flex:1;width:100%;border:0;display:block;background:#eef3ff}
+#sistem[hidden]{display:none}
 .lapis{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 20% 0%,#dff4ff 0%,#eef3ff 45%,#e9e4ff 100%);z-index:5;transition:opacity .35s ease;padding:24px}
 .lapis[hidden]{display:none}
 .lapis.pudar{opacity:0;pointer-events:none}
@@ -42,6 +43,9 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(s
 @keyframes p{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pusing{animation-duration:3s}.lapis{transition:none}}
 #lambat a{color:var(--blue);font-weight:700}
+a.btn{display:inline-block;text-decoration:none}
+#mula .btn{padding:13px 26px;font-size:16px;margin-top:18px}
+#mula small{display:block;margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.5}
 .panduan-ios{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
 .panduan-ios svg{width:18px;height:18px}
 </style>
@@ -62,6 +66,16 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(s
     <p>Sistem Tempahan Fasiliti<br>USTP, PPD Melaka Tengah</p>
     <div class="pusing" aria-hidden="true"></div>
     <p id="lambat" hidden>Masih memuatkan? <a href="#" id="pautan-terus" target="_blank" rel="noopener">Buka terus dalam pelayar</a></p>
+  </div>
+</div>
+
+<div class="lapis" id="mula" hidden>
+  <div class="kotak">
+    <img src="ikon/ikon-512.png" alt="">
+    <h1>e-Tempah PKG</h1>
+    <p>Sistem Tempahan Fasiliti<br>USTP, PPD Melaka Tengah</p>
+    <a class="btn utama" id="b-buka" href="#">Buka e-Tempah PKG</a>
+    <small id="mula-nota">Pasang aplikasi ini supaya e-Tempah PKG dibuka terus daripada skrin utama peranti anda.</small>
   </div>
 </div>
 
@@ -89,6 +103,12 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(s
   var url = String((window.ETEMPAH && window.ETEMPAH.URL_SISTEM) || '').trim();
   var sah = !/GANTI_DENGAN/.test(url) && /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(url) || !!(window.ETEMPAH && window.ETEMPAH.UJIAN && url);
   var iframe = $('#sistem'), percik = $('#percik');
+  // MOD 'terus' (lalai): sistem dibuka sebagai halaman penuh. Ini mengelakkan ralat Google
+  // "Sorry, unable to open the file at present" yang berlaku dalam bingkai apabila pengguna
+  // log masuk lebih daripada satu akaun Google atau pelayar menyekat kuki pihak ketiga.
+  // MOD 'bingkai': sistem dibuka dalam iframe (hanya jika sesuai dengan deployment anda).
+  var mod = String((window.ETEMPAH && window.ETEMPAH.MOD) || 'terus');
+  var berdiriAwal = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
   // Parameter (contoh ?paparan=tempah daripada pintasan ikon) dihantar terus kepada sistem
   function urlSistem() {
@@ -113,12 +133,22 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(s
   function luarTalian() { percik.hidden = true; $('#luar').hidden = false; }
   function buka() {
     $('#luar').hidden = true;
+    if (mod !== 'bingkai') {
+      var tuju = urlSistem();
+      $('#b-buka').href = tuju;
+      iframe.hidden = true;
+      if (berdiriAwal) { location.replace(tuju); return; }
+      percik.hidden = true; $('#mula').hidden = false;
+      return;
+    }
     percik.hidden = false; percik.classList.remove('pudar');
     iframe.addEventListener('load', function () { setTimeout(tutupPercik, 700); }, { once: true });
     iframe.src = urlSistem();
     setTimeout(function () { if (!percik.hidden) $('#lambat').hidden = false; }, 15000);
   }
   $('#b-cuba').addEventListener('click', muat);
+  // Kembali ke aplikasi melalui butang Back: buka semula sistem
+  window.addEventListener('pageshow', function (e) { if (e.persisted && mod !== 'bingkai') muat(); });
   window.addEventListener('online', function () { if (!$('#luar').hidden) muat(); });
   muat();
 
