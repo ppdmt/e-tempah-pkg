@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e-Tempah PKG</title>
+<meta name="description" content="Sistem Tempahan Fasiliti Pusat Kegiatan Guru (PKG), USTP PPD Melaka Tengah.">
+<meta name="theme-color" content="#2f6bff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="e-Tempah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<script src="tetapan.js"></script>
+<style>
+:root{color-scheme:light;--navy:#0b1a5c;--ink:#0f1c4d;--muted:#4f5d8a;--blue:#2f6bff;--grad:linear-gradient(120deg,#0fc2f0 0%,#2f6bff 48%,#7c4dff 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#eef3ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#pasang{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border-bottom:1px solid rgba(47,107,255,.18);box-shadow:0 6px 18px -12px rgba(24,48,140,.5);font-size:14px;line-height:1.35}
+#pasang[hidden]{display:none}
+#pasang img{width:40px;height:40px;border-radius:10px;flex:none}
+#pasang .teks{flex:1;min-width:0}
+#pasang b{display:block;font-size:14.5px}
+#pasang span{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.utama{background:var(--grad);color:#fff}
+.btn.biasa{background:#eef3ff;color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#sistem{flex:1;width:100%;border:0;display:block;background:#eef3ff}
+.lapis{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 20% 0%,#dff4ff 0%,#eef3ff 45%,#e9e4ff 100%);z-index:5;transition:opacity .35s ease;padding:24px}
+.lapis[hidden]{display:none}
+.lapis.pudar{opacity:0;pointer-events:none}
+.kotak{text-align:center;max-width:340px}
+.kotak img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px -18px rgba(24,48,140,.6)}
+.kotak h1{font-size:24px;margin:18px 0 4px;letter-spacing:.2px}
+.kotak p{margin:6px 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.pusing{width:34px;height:34px;margin:22px auto 0;border-radius:50%;border:4px solid #d5e0ff;border-top-color:var(--blue);animation:p 0.9s linear infinite}
+@keyframes p{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pusing{animation-duration:3s}.lapis{transition:none}}
+#lambat a{color:var(--blue);font-weight:700}
+.panduan-ios{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.panduan-ios svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div id="pasang" role="region" aria-label="Pasang aplikasi" hidden>
+  <img src="ikon/ikon-192.png" alt="">
+  <div class="teks"><b>Pasang e-Tempah PKG</b><span id="pasang-teks">Buka terus daripada skrin utama peranti anda.</span></div>
+  <button class="btn utama" type="button" id="b-pasang">Pasang</button>
+  <button class="btn biasa" type="button" id="b-nanti" aria-label="Tutup cadangan pasang">Nanti</button>
+</div>
+<iframe id="sistem" title="e-Tempah PKG" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+<div class="lapis" id="percik" role="status" aria-live="polite">
+  <div class="kotak">
+    <img src="ikon/ikon-512.png" alt="">
+    <h1>e-Tempah PKG</h1>
+    <p>Sistem Tempahan Fasiliti<br>USTP, PPD Melaka Tengah</p>
+    <div class="pusing" aria-hidden="true"></div>
+    <p id="lambat" hidden>Masih memuatkan? <a href="#" id="pautan-terus" target="_blank" rel="noopener">Buka terus dalam pelayar</a></p>
+  </div>
+</div>
+
+<div class="lapis" id="luar" hidden role="alert">
+  <div class="kotak">
+    <img src="ikon/ikon-512.png" alt="">
+    <h1>Tiada sambungan internet</h1>
+    <p>e-Tempah PKG memerlukan internet untuk menyemak kekosongan dan menghantar tempahan.</p>
+    <p style="margin-top:18px"><button class="btn utama" type="button" id="b-cuba">Cuba semula</button></p>
+  </div>
+</div>
+
+<div class="lapis" id="belum" hidden role="alert">
+  <div class="kotak">
+    <img src="ikon/ikon-512.png" alt="">
+    <h1>Pautan sistem belum ditetapkan</h1>
+    <p>Pentadbir: buka fail <b>tetapan.js</b> dan tampal pautan Web App Apps Script (berakhir dengan <b>/exec</b>).</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var url = String((window.ETEMPAH && window.ETEMPAH.URL_SISTEM) || '').trim();
+  var sah = !/GANTI_DENGAN/.test(url) && /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(url) || !!(window.ETEMPAH && window.ETEMPAH.UJIAN && url);
+  var iframe = $('#sistem'), percik = $('#percik');
+
+  // Parameter (contoh ?paparan=tempah daripada pintasan ikon) dihantar terus kepada sistem
+  function urlSistem() {
+    var q = new URLSearchParams(location.search);
+    q.delete('sumber');
+    q.set('app', '1');
+    return url + '?' + q.toString();
+  }
+  $('#pautan-terus').href = sah ? url : '#';
+
+  function tutupPercik() { percik.classList.add('pudar'); setTimeout(function () { percik.hidden = true; }, 400); }
+  function muat() {
+    if (!sah) { percik.hidden = true; $('#belum').hidden = false; return; }
+    if (!navigator.onLine) { luarTalian(); return; }
+    // Semakan sambungan sebenar (navigator.onLine tidak selalu tepat). HEAD tidak dilayan oleh cache service worker.
+    var henti = window.AbortController ? new AbortController() : null;
+    var masa = setTimeout(function () { if (henti) henti.abort(); }, 6000);
+    fetch('sw.js?ping=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: henti ? henti.signal : undefined })
+      .then(function () { clearTimeout(masa); buka(); })
+      .catch(function (e) { clearTimeout(masa); if (e && e.name === 'AbortError') buka(); else luarTalian(); });
+  }
+  function luarTalian() { percik.hidden = true; $('#luar').hidden = false; }
+  function buka() {
+    $('#luar').hidden = true;
+    percik.hidden = false; percik.classList.remove('pudar');
+    iframe.addEventListener('load', function () { setTimeout(tutupPercik, 700); }, { once: true });
+    iframe.src = urlSistem();
+    setTimeout(function () { if (!percik.hidden) $('#lambat').hidden = false; }, 15000);
+  }
+  $('#b-cuba').addEventListener('click', muat);
+  window.addEventListener('online', function () { if (!$('#luar').hidden) muat(); });
+  muat();
+
+  // ---------- Cadangan pasang ----------
+  var berdiri = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var KUNCI = 'etempah.nantiPasang';
+  function baruDitolak() { try { return Date.now() - Number(localStorage.getItem(KUNCI) || 0) < 14 * 864e5; } catch (e) { return false; } }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var safari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+  var tunda = null;
+  var bar = $('#pasang');
+  function tunjuk() { if (!berdiri && !baruDitolak()) bar.hidden = false; }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); tunda = e; tunjuk(); });
+  window.addEventListener('appinstalled', function () { bar.hidden = true; tunda = null; });
+  if (ios && safari && !berdiri) {
+    $('#pasang-teks').innerHTML = 'Ketik <span class="panduan-ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><b style="display:inline">Kongsi</b></span>, kemudian <b style="display:inline">Tambah ke Skrin Utama</b>.';
+    $('#b-pasang').hidden = true;
+    tunjuk();
+  }
+  $('#b-pasang').addEventListener('click', function () {
+    if (!tunda) return;
+    tunda.prompt();
+    tunda.userChoice.then(function () { tunda = null; bar.hidden = true; });
+  });
+  $('#b-nanti').addEventListener('click', function () { bar.hidden = true; try { localStorage.setItem(KUNCI, String(Date.now())); } catch (e) { /* tiada */ } });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { /* tiada */ });
+})();
+</script>
+</body>
+</html>

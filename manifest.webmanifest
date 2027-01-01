@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "e-Tempah PKG",
+  "short_name": "e-Tempah",
+  "description": "Sistem Tempahan Fasiliti Pusat Kegiatan Guru (PKG), Unit Sumber Teknologi Pendidikan (USTP), PPD Melaka Tengah.",
+  "lang": "ms",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef3ff",
+  "theme_color": "#2f6bff",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Buat tempahan", "short_name": "Tempahan", "url": "./?paparan=tempah", "icons": [{ "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Semak status tempahan", "short_name": "Semak Status", "url": "./?paparan=semak", "icons": [{ "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Panel Admin", "short_name": "Admin", "url": "./?paparan=admin", "icons": [{ "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
