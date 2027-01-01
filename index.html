@@ -103,11 +103,13 @@ a.btn{display:inline-block;text-decoration:none}
   var url = String((window.ETEMPAH && window.ETEMPAH.URL_SISTEM) || '').trim();
   var sah = !/GANTI_DENGAN/.test(url) && /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(url) || !!(window.ETEMPAH && window.ETEMPAH.UJIAN && url);
   var iframe = $('#sistem'), percik = $('#percik');
-  // MOD 'terus' (lalai): sistem dibuka sebagai halaman penuh. Ini mengelakkan ralat Google
-  // "Sorry, unable to open the file at present" yang berlaku dalam bingkai apabila pengguna
-  // log masuk lebih daripada satu akaun Google atau pelayar menyekat kuki pihak ketiga.
-  // MOD 'bingkai': sistem dibuka dalam iframe (hanya jika sesuai dengan deployment anda).
-  var mod = String((window.ETEMPAH && window.ETEMPAH.MOD) || 'terus');
+  // MOD 'app' (lalai): antara muka dibuka daripada laman ini (app.html) dan berhubung dengan
+  //   Apps Script tanpa kuki Google. Ini mengelakkan ralat "Sorry, unable to open the file at
+  //   present" apabila pengguna log masuk akaun Google yang ditolak oleh Apps Script.
+  //   Memerlukan Code.gs yang mempunyai doPost.
+  // MOD 'terus': membuka pautan /exec sebagai halaman penuh.
+  // MOD 'bingkai': membuka pautan /exec dalam iframe.
+  var mod = String((window.ETEMPAH && window.ETEMPAH.MOD) || 'app');
   var berdiriAwal = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
   // Parameter (contoh ?paparan=tempah daripada pintasan ikon) dihantar terus kepada sistem
@@ -134,7 +136,7 @@ a.btn{display:inline-block;text-decoration:none}
   function buka() {
     $('#luar').hidden = true;
     if (mod !== 'bingkai') {
-      var tuju = urlSistem();
+      var tuju = mod === 'terus' ? urlSistem() : 'app.html' + urlSistem().slice(url.length);
       $('#b-buka').href = tuju;
       iframe.hidden = true;
       if (berdiriAwal) { location.replace(tuju); return; }

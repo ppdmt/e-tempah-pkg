@@ -5,6 +5,7 @@
  */
 window.ETEMPAH = {
   URL_SISTEM: 'https://script.google.com/macros/s/AKfycbyeap3yD5MuzIm0JjeiYqGTSH2xOVUOrccmMc0KFg0-RojngkfriOAzBBFLXaxRxLxY/exec',
-  // 'terus' (disyorkan): sistem dibuka sebagai halaman penuh. 'bingkai': dalam iframe.
-  MOD: 'terus'
+  // 'app' (disyorkan): sistem dibuka daripada laman ini dan berfungsi dengan apa-apa akaun Google.
+  // 'terus': buka pautan /exec terus. 'bingkai': buka /exec dalam bingkai.
+  MOD: 'app'
 };

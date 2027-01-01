@@ -1,7 +1,7 @@
 /* Service worker e-Tempah PKG: menyimpan rangka aplikasi supaya boleh dibuka dengan pantas
    dan memaparkan mesej luar talian. Data tempahan sentiasa diambil terus daripada sistem. */
-const VERSI = 'etempah-v3';
-const ASET = ['./', './index.html', './tetapan.js', './manifest.webmanifest',
+const VERSI = 'etempah-v4';
+const ASET = ['./', './index.html', './app.html', './tetapan.js', './manifest.webmanifest',
   './ikon/ikon-192.png', './ikon/ikon-512.png', './ikon/ikon-maskable-192.png', './ikon/ikon-maskable-512.png',
   './ikon/apple-touch-icon.png', './ikon/favicon-32.png', './ikon/favicon-48.png'];
 

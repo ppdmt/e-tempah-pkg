@@ -10,6 +10,8 @@ https://ppdmt.github.io/e-tempah-pkg/
 
 ## Tetapan (pentadbir)
 
+> Laman ini memerlukan Code.gs yang mempunyai fungsi `doPost`. Selepas mengemas kini Code.gs, buat **Deploy > Manage deployments > Edit > Version: New version > Deploy** supaya pautan `/exec` kekal sama.
+
 1. Buka fail [`tetapan.js`](tetapan.js), klik ikon pensel (Edit).
 2. Gantikan `https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec` dengan pautan Web App sebenar (Apps Script > Deploy > Manage deployments > Web app URL).
 3. Klik **Commit changes**. Laman dikemas kini dalam 1 hingga 2 minit.
@@ -27,7 +29,8 @@ https://ppdmt.github.io/e-tempah-pkg/
 
 | Fail | Fungsi |
 |---|---|
-| `index.html` | Skrin pembuka, cadangan pasang, mesej luar talian dan bingkai sistem |
+| `index.html` | Skrin pembuka, cadangan pasang dan mesej luar talian |
+| `app.html` | Antara muka sistem. Berhubung dengan Apps Script melalui `doPost` tanpa kuki akaun Google, jadi berfungsi dengan apa-apa akaun yang sedang log masuk. Dijana oleh `node sumber/bina.js` |
 | `tetapan.js` | Pautan Web App Apps Script (satu-satunya fail yang perlu diubah) |
 | `manifest.webmanifest` | Nama, warna, ikon dan pintasan aplikasi |
 | `sw.js` | Service worker. Naikkan `VERSI` jika ikon ditukar |
