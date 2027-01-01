@@ -175,7 +175,14 @@ a.btn{display:inline-block;text-decoration:none}
   });
   $('#b-nanti').addEventListener('click', function () { bar.hidden = true; try { localStorage.setItem(KUNCI, String(Date.now())); } catch (e) { /* tiada */ } });
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { /* tiada */ });
+  if ('serviceWorker' in navigator) {
+    // Versi baharu mengambil alih: muat semula sekali supaya pengguna terus mendapat versi terkini
+    var adaPengawal = !!navigator.serviceWorker.controller, dimuatSemula = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (adaPengawal && !dimuatSemula) { dimuatSemula = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () { /* tiada */ });
+  }
 })();
 </script>
 </body>
